@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>造梦工场 ZAOMENG STUDIO｜AI 带货短视频代制作</title>
+<meta name="description" content="造梦工场：用 AI 为商家制作带货短视频与产品广告片。给几张产品图，交付 30 秒竖屏广告片，含配音、字幕、封面与发布文案。">
+<meta property="og:title" content="造梦工场｜AI 带货短视频代制作">
+<meta property="og:description" content="给几张产品图，交付一条能直接发布的带货广告片。">
+<meta property="og:image" content="assets/cover.jpg">
+<style>
+:root{--bg:#07080c;--panel:#0e1016;--line:rgba(255,255,255,.09);--txt:#f4f1ea;--mut:#a7a294;--gold:#d8a94e;--gold2:#f0cd82;--rose:#c94f5e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,8,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.14em;font-size:17px}.logo span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:.42em;color:var(--mut);font-weight:500}
+.menu{display:flex;gap:30px;font-size:14px;color:var(--mut)}
+.menu a:hover{color:var(--gold2)}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#191203;font-weight:700;font-size:15px;transition:.25s;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(216,169,78,.35)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{padding:150px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:720px;background:radial-gradient(closest-side,rgba(216,169,78,.20),transparent),radial-gradient(closest-side at 80% 20%,rgba(201,79,94,.16),transparent);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.eyebrow{color:var(--gold);letter-spacing:.34em;font-size:12px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.18;font-weight:900;letter-spacing:.01em}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold2),var(--gold) 55%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;margin:24px 0 34px;max-width:560px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:38px;margin-top:48px;flex-wrap:wrap}
+.stat b{font-size:26px;color:var(--gold2);display:block;line-height:1.2}
+.stat span{font-size:13px;color:var(--mut)}
+.phone{justify-self:center;width:min(320px,80vw);aspect-ratio:9/19;border-radius:42px;border:1px solid rgba(255,255,255,.18);padding:10px;background:#101218;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.02);transform:rotate(2deg)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#000}
+.phone-cap{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+section{padding:92px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head .eyebrow{margin-bottom:12px}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.3}
+.sec-head p{color:var(--mut);margin-top:14px}
+.case{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frames img{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.case ul{list-style:none;margin-top:22px}
+.case li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.case li b{color:var(--gold2);white-space:nowrap}
+.case li span{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 28px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(216,169,78,.45)}
+.card .ico{font-size:30px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{color:var(--mut);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 24px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:42px;font-weight:900;color:rgba(216,169,78,.28);display:block;line-height:1;margin-bottom:16px}
+.step h3{margin-bottom:8px}.step p{color:var(--mut);font-size:14.5px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px 30px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(216,169,78,.12),var(--panel) 55%);position:relative}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#191203;font-size:12px;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:18px}.plan .amt{font-size:40px;font-weight:900;color:var(--gold2);margin:14px 0 4px}
+.plan .amt small{font-size:14px;color:var(--mut);font-weight:500}
+.plan ul{list-style:none;margin:20px 0 28px;flex:1}
+.plan li{color:var(--mut);font-size:14.5px;padding:7px 0 7px 24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--mut);margin-top:10px;font-size:14.5px}
+.contact{text-align:center;background:radial-gradient(closest-side,rgba(216,169,78,.16),transparent);border:1px solid var(--line);border-radius:30px;padding:70px 30px}
+.contact h2{margin-bottom:14px}.contact p{color:var(--mut);max-width:560px;margin:0 auto 32px}
+.mail{font-size:clamp(17px,2.6vw,24px);font-weight:800;color:var(--gold2);letter-spacing:.02em}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:860px){.hero-grid,.case{grid-template-columns:1fr}.cards,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.menu{display:none}.hero{padding-top:120px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">造梦<span>工场</span><small>ZAOMENG STUDIO</small></a>
+<nav class="menu"><a href="#case">案例</a><a href="#service">服务</a><a href="#process">流程</a><a href="#price">价格</a><a href="#faq">常见问题</a></nav>
+<a class="btn" href="#contact">立即咨询</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<div class="eyebrow">AI 带货短视频 · 产品广告片代制作</div>
+<h1>给几张产品图<br>还你一条<em>能卖货的广告片</em></h1>
+<p class="lead">不用请拍摄团队，不用租场地。造梦工场用 AI 影像技术为商家制作 30 秒竖屏带货短视频：产品特写、功能演示、场景氛围、配音字幕一次交付，拿到就能发抖音、快手、小红书和商品详情页。</p>
+<div class="cta-row"><a class="btn" href="#contact">发产品图，免费出方案</a><a class="btn ghost" href="#case">先看案例</a></div>
+<div class="stats">
+<div class="stat"><b>30 秒</b><span>竖屏广告片标准交付</span></div>
+<div class="stat"><b>48 小时</b><span>常规交付周期</span></div>
+<div class="stat"><b>全套交付</b><span>成片＋封面＋发布文案</span></div>
+</div>
+</div>
+<div>
+<div class="phone"><video src="assets/case-zuolun.mp4" poster="assets/cover.jpg" autoplay muted loop playsinline controls></video></div>
+<p class="phone-cap">案例：「左轮三角洲」玩具左轮 30 秒产品广告片</p>
+</div>
+</div></div>
+
+<section id="case"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">FEATURED CASE</div><h2>案例：左轮三角洲<br>从产品图到航天基地大片</h2>
+<p>客户只提供了产品照片。我们把玩具左轮放进航天发射基地，用金面罩战士手持演示，四款配色轮流亮相，玫瑰金隐藏款全程主角，拉杆上膛的「咔哒」声成为全片记忆点。</p></div>
+<div class="case">
+<div class="frames">
+<img src="assets/kf1-rose-warrior.jpg" alt="战士手持玫瑰金左轮">
+<img src="assets/kf2-rose-cocking.jpg" alt="拉杆上膛特写">
+<img src="assets/kf3-rose-firing.jpg" alt="发射瞬间">
+<img src="assets/kf4-rose-gold-hidden.jpg" alt="玫瑰金隐藏款特写">
+</div>
+<div>
+<h2 style="font-size:26px">一条片子，解决商家三个问题</h2>
+<ul>
+<li><b>抓眼球</b><span>前 3 秒强视觉钩子，划走率先降一半，算法才愿意继续推。</span></li>
+<li><b>讲清卖点</b><span>功能演示、配色展示、隐藏款悬念，30 秒把购买理由说完。</span></li>
+<li><b>显档次</b><span>电影级场景和音效设计，让几十块的产品看起来像大牌新品。</span></li>
+<li><b>能复用</b><span>成片、封面图、发布文案成套交付，抖音、快手、小红书、详情页通用。</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="service" style="background:#0a0b10"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">SERVICES</div><h2>我们能为你做什么</h2><p>只要有产品图，就能开工。没有图？寄样品或发商品链接，我们帮你整理素材。</p></div>
+<div class="cards">
+<div class="card"><div class="ico">🎬</div><h3>产品广告片</h3><p>30 秒竖屏大片：场景搭建、产品特写、功能演示、品牌落版，适合新品上市和主推款打爆。</p></div>
+<div class="card"><div class="ico">🛒</div><h3>带货短视频</h3><p>围绕卖点和痛点设计脚本，配音＋字幕＋封面，专为抖音、快手、小红书带货转化而做。</p></div>
+<div class="card"><div class="ico">📦</div><h3>批量素材包</h3><p>一个产品多条不同角度的视频和图片素材，投流测款、详情页、直播间背景一次备齐。</p></div>
+</div>
+</div></section>
+
+<section id="process"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">PROCESS</div><h2>合作流程，简单四步</h2></div>
+<div class="steps">
+<div class="step"><h3>发产品图</h3><p>把产品照片和卖点发到我们邮箱，顺便说清想卖给谁。</p></div>
+<div class="step"><h3>出方案</h3><p>免费给你创意方案和关键帧预览图，满意了再付款开工。</p></div>
+<div class="step"><h3>制作交付</h3><p>48 小时内交付成片、封面和发布文案，可修改到满意。</p></div>
+<div class="step"><h3>发布卖货</h3><p>直接发布到你的账号和店铺，后续新品可长期合作。</p></div>
+</div>
+</div></section>
+
+<section id="price" style="background:#0a0b10"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">PRICING</div><h2>明码标价，先看方案后付款</h2><p>以下为参考价，具体按产品复杂程度确认；长期合作和批量订单有优惠。</p></div>
+<div class="price">
+<div class="plan"><h3>体验款</h3><div class="amt">¥99<small> / 条起</small></div>
+<ul><li>15 秒竖屏带货视频</li><li>产品特写＋卖点字幕</li><li>配音＋封面图</li><li>1 次修改</li></ul>
+<a class="btn ghost" href="#contact">咨询体验款</a></div>
+<div class="plan hot"><div class="tag">最受欢迎</div><h3>广告大片款</h3><div class="amt">¥299<small> / 条起</small></div>
+<ul><li>30 秒竖屏广告片</li><li>场景搭建＋功能演示</li><li>音效设计＋配音字幕</li><li>封面图＋发布文案</li><li>2 次修改</li></ul>
+<a class="btn" href="#contact">咨询大片款</a></div>
+<div class="plan"><h3>商家包月</h3><div class="amt">¥999<small> / 月起</small></div>
+<ul><li>每月 8 条带货视频</li><li>新品优先排期</li><li>素材包（图＋视频）</li><li>专属对接，长期优惠</li></ul>
+<a class="btn ghost" href="#contact">咨询包月</a></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sec-head"><div class="eyebrow">FAQ</div><h2>常见问题</h2></div>
+<div class="faq">
+<details><summary>我只有产品照片，没有视频素材，能做吗？</summary><p>能，这正是我们的主业。给几张清晰的产品图和卖点说明，我们负责场景、动作、配音和字幕。</p></details>
+<details><summary>做出来会不会不像我的产品？</summary><p>开工前先出关键帧预览图给你确认，产品外观、颜色、细节对齐后再生成视频，不满意不进入下一步。</p></details>
+<details><summary>多久交付？能改吗？</summary><p>常规 48 小时交付。体验款含 1 次修改，大片款含 2 次修改，改到你满意为止。</p></details>
+<details><summary>视频能用在哪些平台？</summary><p>抖音、快手、小红书、视频号、淘宝/拼多多详情页都可以，竖屏 9:16 高清成片，商用授权随交付。</p></details>
+<details><summary>怎么付款？</summary><p>先免费出方案和预览图，你确认后再付款制作，不满意不收费。</p></details>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="contact">
+<div class="eyebrow">START NOW</div>
+<h2>把你的产品图发过来<br>免费出第一版方案</h2>
+<p>邮件里附上产品照片、卖点和想卖的人群，我们 24 小时内回复创意方案和报价。</p>
+<a class="mail" href="mailto:order@zaomeng.us.ci?subject=AI%E5%B8%A6%E8%B4%A7%E7%9F%AD%E8%A7%86%E9%A2%91%E5%92%A8%E8%AF%A2">order@zaomeng.us.ci</a>
+<div style="margin-top:30px"><a class="btn" href="mailto:order@zaomeng.us.ci?subject=AI%E5%B8%A6%E8%B4%A7%E7%9F%AD%E8%A7%86%E9%A2%91%E5%92%A8%E8%AF%A2">发邮件咨询</a></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">造梦工场 ZAOMENG STUDIO · AI 带货短视频代制作 · order@zaomeng.us.ci<br>© 2026 造梦工场</div></footer>
+</body>
+</html>
